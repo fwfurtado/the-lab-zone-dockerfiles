@@ -12,7 +12,7 @@ RUN git init \
     && git fetch --depth=1 origin "${UPSTREAM_COMMIT}" \
     && git checkout --detach FETCH_HEAD \
     && test "$(git rev-parse HEAD)" = "${UPSTREAM_COMMIT}"
-RUN go get golang.org/x/net@v0.62.0 golang.org/x/text@v0.41.0 \
+RUN go get golang.org/x/net@v0.62.0 golang.org/x/text@v0.43.0 \
     && go mod tidy \
     && go mod verify
 
