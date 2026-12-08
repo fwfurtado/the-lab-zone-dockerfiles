@@ -9,6 +9,7 @@ Colecao de imagens Docker usadas no ecossistema The Lab Zone.
 - `lightrag-langfuse`
 - `mcp-server-qdrant`
 - `qa-indexer`
+- [`kubelet-csr-approver`](kubelet-csr-approver/README.md)
 
 ## Labels OCI
 

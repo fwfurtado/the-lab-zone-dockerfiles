@@ -14,6 +14,7 @@ on:
       - 'spark-delta/**'
       - 'spark-jupyter/**'
       - 'triage-indexer/**'
+      - 'kubelet-csr-approver/**'
 
   workflow_dispatch:
     inputs:
@@ -49,7 +50,7 @@ jobs:
               echo "matrix=[\"$INPUT_APP\"]" >> $GITHUB_OUTPUT
             else
               echo "Disparo manual para TODOS os apps"
-              echo "matrix=[\"dbt-runner\",\"goose-runner\",\"lakehouse-jobs\",\"lightrag-langfuse\",\"mcp-server-qdrant\",\"qa-indexer\",\"spark-delta\",\"spark-jupyter\",\"triage-indexer\"]" >> $GITHUB_OUTPUT
+              echo "matrix=[\"dbt-runner\",\"goose-runner\",\"lakehouse-jobs\",\"lightrag-langfuse\",\"mcp-server-qdrant\",\"qa-indexer\",\"spark-delta\",\"spark-jupyter\",\"triage-indexer\",\"kubelet-csr-approver\"]" >> $GITHUB_OUTPUT
             fi
 
           # 2. SE FOI UM PUSH NORMAL NO GIT:
@@ -70,6 +71,7 @@ jobs:
             git diff --name-only $DIFF_REF | grep -q "^spark-delta/" && APPS+=('"spark-delta"')
             git diff --name-only $DIFF_REF | grep -q "^spark-jupyter/" && APPS+=('"spark-jupyter"')
             git diff --name-only $DIFF_REF | grep -q "^triage-indexer/" && APPS+=('"triage-indexer"')
+            git diff --name-only $DIFF_REF | grep -q "^kubelet-csr-approver/" && APPS+=('"kubelet-csr-approver"')
 
             echo "APPS detectados: ${APPS[@]}"
 
@@ -122,6 +124,8 @@ jobs:
           context: ./${{ matrix.image_name }}
           file: ./${{ matrix.image_name }}/Dockerfile
           push: true
+          # Re-run the security gate for the approver on every publication.
+          no-cache-filters: ${{ matrix.image_name == 'kubelet-csr-approver' && 'scan' || '' }}
           # Usa a tag calculada pela ferramenta e atualiza a latest
           tags: |
             ${{ env.REGISTRY }}/${{ github.repository_owner }}/${{ matrix.image_name }}:${{ steps.semver.outputs.version }}
