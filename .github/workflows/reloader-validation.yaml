@@ -1,0 +1,22 @@
+name: Validate hardened Reloader
+on:
+  pull_request:
+    paths:
+      - 'reloader/**'
+      - '.github/workflows/reloader-validation.yaml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build with unit tests and rootfs security gate
+        run: docker build --platform linux/amd64 --no-cache --progress=plain -t reloader:validation ./reloader
+      - name: Scan final image
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock:ro aquasec/trivy:0.77.0 image --scanners vuln --severity MEDIUM,HIGH,CRITICAL --ignore-unfixed=false --exit-code 1 --no-progress reloader:validation
+      - name: Verify runtime contract
+        run: |
+          docker image inspect reloader:validation | jq -e '.[0].Config | .User == "65532:65532" and .Entrypoint == ["/manager"] and (.ExposedPorts | has("9090/tcp"))'
