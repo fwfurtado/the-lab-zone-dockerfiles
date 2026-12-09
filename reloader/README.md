@@ -20,8 +20,9 @@ The upstream Makefile unit-test scope is ./internal/... ./pkg/...
 ./test/e2e/utils/... . The full E2E suite requires Kind and is separate.
 The Dockerfile forces unit tests, build, and rootfs scan before final
 image export; publication workflow reruns scan without cache.
-The existing workflow only publishes on main or manual dispatch;
-do not merge before local validation. No cluster changes in this PR.
+The shared validate.yaml workflow builds and scans on PRs without push,
+and runs the image-specific runtime contract check. Publication remains
+separate; do not merge before CI validation passes. No cluster changes in this PR.
 
 ## Local validation
 

@@ -1,0 +1,40 @@
+name: Detect images
+description: Select image build matrix from the shared catalog
+inputs:
+  mode:
+    description: all, select, diff (push), or pr (merge-base)
+    required: true
+  base-ref:
+    description: Base commit for diff or pr
+    required: false
+    default: ''
+  head-ref:
+    description: Head commit for diff or pr
+    required: false
+    default: ''
+  image:
+    description: Image name for select
+    required: false
+    default: ''
+outputs:
+  matrix:
+    description: JSON array of selected catalog entries
+    value: ${{ steps.detect.outputs.matrix }}
+runs:
+  using: composite
+  steps:
+    - id: detect
+      shell: bash
+      env:
+        MODE: ${{ inputs.mode }}
+        BASE_REF: ${{ inputs.base-ref }}
+        HEAD_REF: ${{ inputs.head-ref }}
+        IMAGE: ${{ inputs.image }}
+      run: |
+        case "$MODE" in
+          all) matrix=$(bash "$GITHUB_ACTION_PATH/detect-changes.sh" all) ;;
+          select) matrix=$(bash "$GITHUB_ACTION_PATH/detect-changes.sh" select "$IMAGE") ;;
+          diff|pr) matrix=$(bash "$GITHUB_ACTION_PATH/detect-changes.sh" "$MODE" "$BASE_REF" "$HEAD_REF") ;;
+          *) echo "Invalid mode" >&2; exit 2 ;;
+        esac
+        printf 'matrix=%s\n' "$matrix" >> "$GITHUB_OUTPUT"
