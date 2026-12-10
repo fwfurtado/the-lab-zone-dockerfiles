@@ -1,0 +1,61 @@
+name: Validate images
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.detect.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Test shared image selection
+        run: bash .github/actions/detect-images/test-detect-changes.sh
+      - id: detect
+        uses: ./.github/actions/detect-images
+        with:
+          mode: pr
+          base-ref: ${{ github.event.pull_request.base.sha }}
+          head-ref: ${{ github.event.pull_request.head.sha }}
+  build:
+    needs: detect
+    if: ${{ needs.detect.outputs.matrix != '[]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.detect.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@v3
+      - name: Build without publishing
+        uses: docker/build-push-action@v6
+        with:
+          context: ./${{ matrix.name }}
+          file: ./${{ matrix.name }}/Dockerfile
+          platforms: linux/amd64
+          push: false
+          load: true
+          tags: local/${{ matrix.name }}:validation
+          no-cache-filters: ${{ matrix.no_cache_filters }}
+      - name: Scan hardened image
+        if: ${{ matrix.security_scan }}
+        env:
+          IMAGE: local/${{ matrix.name }}:validation
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock:ro aquasec/trivy:0.77.0 image --scanners vuln --severity MEDIUM,HIGH,CRITICAL --ignore-unfixed=false --exit-code 1 --no-progress "$IMAGE"
+      - name: Verify image contract
+        env:
+          IMAGE: local/${{ matrix.name }}:validation
+          NAME: ${{ matrix.name }}
+        run: |
+          if [[ -f "$NAME/validate-image.sh" ]]; then
+            bash "$NAME/validate-image.sh" "$IMAGE"
+          fi

@@ -1,0 +1,57 @@
+[
+  {
+    "name": "dbt-runner",
+    "no_cache_filters": "",
+    "security_scan": false
+  },
+  {
+    "name": "goose-runner",
+    "no_cache_filters": "",
+    "security_scan": false
+  },
+  {
+    "name": "lakehouse-jobs",
+    "no_cache_filters": "",
+    "security_scan": false
+  },
+  {
+    "name": "lightrag-langfuse",
+    "no_cache_filters": "",
+    "security_scan": false
+  },
+  {
+    "name": "mcp-server-qdrant",
+    "no_cache_filters": "",
+    "security_scan": false
+  },
+  {
+    "name": "qa-indexer",
+    "no_cache_filters": "",
+    "security_scan": false
+  },
+  {
+    "name": "spark-delta",
+    "no_cache_filters": "",
+    "security_scan": false
+  },
+  {
+    "name": "spark-jupyter",
+    "no_cache_filters": "",
+    "security_scan": false
+  },
+  {
+    "name": "triage-indexer",
+    "no_cache_filters": "",
+    "security_scan": false
+  },
+  {
+    "name": "kubelet-csr-approver",
+    "no_cache_filters": "scan",
+    "security_scan": true
+  },
+  {
+    "name": "reloader",
+    "no_cache_filters": "scan",
+    "security_scan": true
+  }
+]
