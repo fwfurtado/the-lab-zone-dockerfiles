@@ -17,7 +17,13 @@ No vulnerability exceptions. The build uses a distroless static nonroot
 runtime, with the same binary path as upstream.
 
 The upstream Makefile unit-test scope is ./internal/... ./pkg/...
-./test/e2e/utils/... . The full E2E suite requires Kind and is separate.
+./test/e2e/utils/... . The full E2E suite requires Kind and is separate. The unit-test scope also
+uses a real API (leader election, namespace and Deployment operations).
+The test stage starts a disposable envtest 1.36.0 control plane and passes
+its private kubeconfig to the upstream suite; no existing cluster is used.
+The helper has its own Go module so it does not change the runtime graph.
+No CSI/Argo controllers, kubelet or scheduler are started; full E2E remains
+necessary to validate those integrations.
 The Dockerfile forces unit tests, build, and rootfs scan before final
 image export; publication workflow reruns scan without cache.
 The shared validate.yaml workflow builds and scans on PRs without push,

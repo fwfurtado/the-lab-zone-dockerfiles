@@ -1,0 +1,2 @@
+# Isolated PEP 517 builds must not use Ubuntu 22.04's old setuptools.
+setuptools==80.10.2

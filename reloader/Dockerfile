@@ -18,8 +18,14 @@ RUN go get golang.org/x/net@v0.62.0 golang.org/x/text@v0.43.0 \
     && go list -m all
 
 FROM source AS test
-# Match the upstream Makefile unit-test scope, not the Kind-dependent E2E suite.
-RUN go test -timeout 1800s -count=1 ./internal/... ./pkg/... ./test/e2e/utils/...
+# Upstream unit tests include real API operations (leader election, watches).
+# Run a disposable API server and etcd, not a mock kubeconfig or live cluster.
+RUN go install sigs.k8s.io/controller-runtime/tools/setup-envtest@v0.25.2
+COPY test-harness /test-harness
+RUN cd /test-harness && go mod tidy && go mod verify \
+    && go build -o /tmp/reloader-test-harness .
+RUN KUBEBUILDER_ASSETS="$(setup-envtest use -p path 1.36.0)" \
+    /tmp/reloader-test-harness
 
 FROM test AS build
 ARG UPSTREAM_COMMIT
