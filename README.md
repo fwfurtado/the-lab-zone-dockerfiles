@@ -6,6 +6,7 @@ Colecao de imagens Docker usadas no ecossistema The Lab Zone.
 
 - `dbt-runner`
 - `goose-runner`
+- [`home-assistant`](home-assistant/README.md)
 - `lightrag-langfuse`
 - `mcp-server-qdrant`
 - `qa-indexer`
