@@ -2,7 +2,7 @@
 
 Temporary derivative of the official Home Assistant Container image, for Fire OS 8 and exact foreground media-session matching.
 
-- Base: `ghcr.io/home-assistant/home-assistant:2026.10.3`.
+- Base: `ghcr.io/home-assistant/home-assistant:2026.12.2`.
 - Package: `androidtv==0.0.75+tido.7` (fork of TiDo12345).
 - Source: [fwfurtado/python-androidtv@0b293ec](https://github.com/fwfurtado/python-androidtv/commit/0b293ec20a53994b70ae4f80dff3ccf0635985d0).
 - Contribution: [media-session isolation PR](https://github.com/fwfurtado/python-androidtv/pull/1).
