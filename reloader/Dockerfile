@@ -13,6 +13,7 @@ RUN git init \
     && git checkout --detach FETCH_HEAD \
     && test "$(git rev-parse HEAD)" = "${UPSTREAM_COMMIT}"
 RUN go get golang.org/x/net@v0.62.0 golang.org/x/text@v0.43.0 \
+    && go get github.com/go-openapi/swag/yamlutils@v0.27.1 \
     && go mod tidy \
     && go mod verify \
     && go list -m all
