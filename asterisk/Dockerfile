@@ -7,6 +7,10 @@ COPY --chown=1000:999 --chmod=0444 \
     ai-generated-music-on-hold.ulaw \
     /var/lib/asterisk/moh/
 
+# The upstream sample has no configured users; its presence triggers the
+# deprecated users.conf warning when pbx_config loads.
+RUN rm /etc/asterisk/users.conf
+
 LABEL org.opencontainers.image.title="asterisk" \
       org.opencontainers.image.authors="The Lab Zone" \
       org.opencontainers.image.vendor="The Lab Zone" \

@@ -1,6 +1,8 @@
 # Asterisk — música de espera
 
-Imagem derivada da mesma versão/digest `docker.io/andrius/asterisk:22.12.0_debian-trixie` usada no GitOps. Só adiciona uma faixa à classe `[default]` de `musiconhold.conf`; não altera o Asterisk nem os seus módulos. O Pod copia `/var/lib/asterisk` da imagem para `emptyDir` pelo initContainer `stage-runtime`, portanto os arquivos sobrevivem a reinícios e atualizações do Pod sem um PVC para música.
+Imagem derivada da mesma versão/digest `docker.io/andrius/asterisk:22.12.0_debian-trixie` usada no GitOps. Adiciona uma faixa à classe `[default]` de `musiconhold.conf` e remove o `users.conf` de exemplo herdado da imagem base; não altera o binário nem os módulos do Asterisk. O Pod copia `/var/lib/asterisk` da imagem para `emptyDir` pelo initContainer `stage-runtime`, portanto os arquivos sobrevivem a reinícios e atualizações do Pod sem um PVC para música.
+
+O `users.conf` da imagem base tem apenas `[general]`, sem ramais ativos, e causa aviso de depreciação no `pbx_config`. Os ramais usados no Prod são definidos em `pjsip.conf`; manter `pbx_config` carregado e `res_phoneprov` excluído no `modules.conf` do Deployment.
 
 O arquivo `ai-generated-music-on-hold.wav` foi criado pelo operador com ElevenLabs (PCM 16-bit estéreo, 48 kHz, 135 s). Os dois arquivos G.711 têm 8 kHz, mono, 135 s e 1.080.000 bytes cada. O WAV original fica no repositório para preservar a fonte; `.dockerignore` impede copiá-lo para a imagem. Não reutilizar ou redistribuir o áudio como música livre: trata-se de uma obra gerada pelo operador; conferir as condições da conta ElevenLabs antes de outra forma de distribuição.
 
