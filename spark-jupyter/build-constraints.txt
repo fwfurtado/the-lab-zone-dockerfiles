@@ -1,2 +1,8 @@
+# sqlglotc 30.39.0 builds extensions from the installed sqlglot in its isolated
+# build environment; keep the compiled sources in lockstep with the runtime.
+sqlglot==30.39.0
+# mypy 2.4.0 was current when sqlglotc 30.39.0 shipped; newer compiler
+# inference changes can reject its generator.py lambdas.
+mypy==2.4.0
 # Isolated PEP 517 builds must not use Ubuntu 22.04's old setuptools.
 setuptools==80.10.2

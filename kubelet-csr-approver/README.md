@@ -4,9 +4,9 @@ Downstream rebuild of PostFinance kubelet-csr-approver v1.2.16 (Apache-2.0), pin
 
 ## Security changes
 
-- golang.org/x/net: v0.57.0 to v0.62.0 (seven findings reported by Trivy).
-- golang.org/x/text: v0.40.0 to v0.43.0 (CVE-2026-56851; v0.43.0 is required by x/net v0.62.0).
-- Go builder 1.27.4 (CVE-2026-97054); Trivy 0.77.0; distroless nonroot runtime.
+- golang.org/x/net: v0.57.0 to v0.64.0 (seven findings reported by Trivy; the first rebuild's v0.62.0 still had findings in CI).
+- golang.org/x/text: v0.40.0 to v0.44.0 (CVE-2026-56851; v0.44.0 is required by x/net v0.64.0).
+- Go builder 1.27.5 (CVE-2026-97054; the first rebuild's 1.27.4 still had findings in CI); Trivy 0.77.0; distroless nonroot runtime.
 
 The final module graph is resolved by Go. Inspect go version -m in the build log. No CVE exceptions are configured.
 

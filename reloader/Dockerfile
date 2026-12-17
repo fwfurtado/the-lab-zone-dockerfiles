@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-ARG GO_VERSION=1.27.4
+ARG GO_VERSION=1.27.5
 ARG TRIVY_VERSION=0.77.0
 ARG UPSTREAM_COMMIT=93bac9d625556bdbd7323616fe1b05072072cdda
 
@@ -12,7 +12,7 @@ RUN git init \
     && git fetch --depth=1 origin "${UPSTREAM_COMMIT}" \
     && git checkout --detach FETCH_HEAD \
     && test "$(git rev-parse HEAD)" = "${UPSTREAM_COMMIT}"
-RUN go get golang.org/x/net@v0.62.0 golang.org/x/text@v0.43.0 \
+RUN go get golang.org/x/net@v0.64.0 golang.org/x/text@v0.44.0 \
     && go get github.com/go-openapi/swag/yamlutils@v0.27.1 \
     && go mod tidy \
     && go mod verify \
