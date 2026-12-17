@@ -4,6 +4,7 @@ Colecao de imagens Docker usadas no ecossistema The Lab Zone.
 
 ## Imagens
 
+- [`asterisk`](asterisk/README.md)
 - `dbt-runner`
 - `goose-runner`
 - [`home-assistant`](home-assistant/README.md)
