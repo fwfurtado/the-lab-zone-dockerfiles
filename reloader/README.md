@@ -10,8 +10,10 @@ The chart remains 2.2.17 in GitOps; image replacement is a separate PR.
 
 Operator Trivy scan on 2026-12-09 reported 23 findings (15 MEDIUM, 8 HIGH,
 0 CRITICAL) in the official Go binary; Debian packages had zero findings.
-Update Go 1.26.8 to 1.27.4, x/net v0.56.0 to v0.62.0 and x/text v0.39.0
-to v0.43.0 (compatible with x/net). These target all reported fixes;
+The first rebuild's CI rootfs scan still found eight HIGH in the Go binary
+with Go 1.27.4 and x/net v0.62.0; Debian again had zero findings.
+Update Go 1.26.8 to 1.27.5, x/net v0.56.0 to v0.64.0 and x/text v0.39.0
+to v0.44.0 (required by x/net v0.64.0). These target the reported fixes;
 the actual resolved graph and scanner results determine acceptance.
 No vulnerability exceptions. The build uses a distroless static nonroot
 runtime, with the same binary path as upstream.
