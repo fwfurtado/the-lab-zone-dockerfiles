@@ -11,6 +11,10 @@ COPY --chown=1000:999 --chmod=0444 \
 # deprecated users.conf warning when pbx_config loads.
 RUN rm /etc/asterisk/users.conf
 
+# Keep all bundled country profiles; change only the default tone zone.
+RUN grep -q '^country=us' /etc/asterisk/indications.conf \
+    && sed -i 's/^country=us/country=br/' /etc/asterisk/indications.conf
+
 LABEL org.opencontainers.image.title="asterisk" \
       org.opencontainers.image.authors="The Lab Zone" \
       org.opencontainers.image.vendor="The Lab Zone" \
